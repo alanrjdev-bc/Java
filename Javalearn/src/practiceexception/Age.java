@@ -8,7 +8,7 @@ public class Age {
 
 	public static void Underage(int age) {
 		try {
-		if(age <18) {
+		if(age<18) {
 			throw new UnderAgeException();
 		}
 		else {
