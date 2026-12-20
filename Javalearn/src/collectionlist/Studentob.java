@@ -1,6 +1,7 @@
 package collectionlist;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Scanner;
@@ -8,11 +9,11 @@ import java.util.Scanner;
 public class Studentob {
 
 	public static void main(String[] args) {
-		Student stud=new Student("Alan",12,6,12001);
-		Student stud1=new Student("Arjun",15,10,12002);
-		Student stud2=new Student("Arun",18,12,12003);
-		Student stud3=new Student("Rahul",8,4,12004);
-		Student stud4=new Student("Abinesh",14,9,12005);
+		Student stud=new Student("Alan",12,6,12002);
+		Student stud1=new Student("Ziyan",15,10,12004);
+		Student stud2=new Student("Manu",18,12,12001);
+		Student stud3=new Student("Rayan",8,4,12003);
+		Student stud4=new Student("Sonia",14,9,12005);
 		
 		
 		List<Student> list=new ArrayList();
@@ -25,20 +26,22 @@ public class Studentob {
 		int num=0;
 		Scanner select=new Scanner(System.in);
 		 
-		while(num!=5){
+		while(num!=7){
 			
 		
 		System.out.println(1 +" Add Student details");
 		System.out.println(2 +" Remove Student details");
 		System.out.println(3 +" View Student details");
 		System.out.println(4 + " View by Name ");
-		System.out.println(5 +" Exit");
+		System.out.println(5 + " Sort by Name ");
+		System.out.println(6 + " Sort by id");
+		System.out.println(7 +" Exit");
 		System.out.println("Enter your choice : ");
 		 num=select.nextInt();
 		
 		
 		switch(num) {
-		
+		 
 		case 1 : {
 			System.out.println("Enter the Name : ");
 			String name=select.next();
@@ -84,8 +87,18 @@ public class Studentob {
 			}	
 			break;
 		}
-		
 		case 5 : {
+			Collections.sort(list, new Studnamesort());
+			System.out.println(list);
+			break;
+		}
+		case 6 : {
+			Collections.sort(list,new Studsortid());
+			System.out.println(list);
+			break;
+		}
+		
+		case 7 : {
 			System.out.println("Exit");
 			break;
 		}
@@ -94,16 +107,17 @@ public class Studentob {
 			System.out.println("No such option");
 		}
 			break;
-		}
+		} 
 		
 		}
 		
+	}
+
 	}
 		
 		
 		
 		
-		}
 		
 		
 		
